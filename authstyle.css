@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Bảng màu dùng chung cho hai trang xác thực. */
+:root {
+	--ink: #172238;
+	--muted: #657087;
+	--cream: #fff9ed;
+	--yellow: #ffd84d;
+	--coral: #ff806f;
+	--cyan: #9de6df;
+	--line: #d8d6d0;
+}
+
+/* Xóa khoảng cách mặc định và dùng cách tính kích thước ổn định. */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Căn thẻ xác thực vào giữa nền có họa tiết. */
+body {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 20px;
+	color: var(--ink);
+	background-color: #d7f0ec;
+	background-image: radial-gradient(#b6ddd8 1.2px, transparent 1.2px), linear-gradient(135deg, #d7f0ec, #fff3c9);
+	background-size: 20px 20px, 100% 100%;
+	font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Thẻ hai cột chính gồm bảng cửa hàng và bảng biểu mẫu. */
+.register-shell {
+	width: min(100%, 1040px);
+	display: grid;
+	grid-template-columns: 0.9fr 1.1fr;
+	overflow: hidden;
+	border: 3px solid var(--ink);
+	border-radius: 4px;
+	background: var(--cream);
+	box-shadow: 12px 12px 0 var(--ink);
+}
+
+/* Bảng trang trí nền tối ở bên trái thẻ. */
+.shop-intro {
+	position: relative;
+	min-height: 650px;
+	padding: 54px 48px;
+	overflow: hidden;
+	background: var(--ink);
+	color: var(--cream);
+}
+
+/* .shop-intro::after {
+	content: '';
+	position: absolute;
+	width: 260px;
+	height: 260px;
+	right: -92px;
+	bottom: -90px;
+	border: 30px solid var(--coral);
+	border-radius: 50%;
+} */
+
+.shop-mark {
+	width: 64px;
+	height: 64px;
+	display: grid;
+	place-items: center;
+	margin-bottom: 66px;
+	border: 2px solid var(--yellow);
+	color: var(--yellow);
+	font: 36px/1 'DM Mono', monospace;
+	transform: rotate(-8deg);
+}
+
+.eyebrow, .panel-topline {
+	color: var(--yellow);
+	font: 500 12px/1.3 'DM Mono', monospace;
+	letter-spacing: 1px;
+}
+
+h1, h2 {
+	letter-spacing: -1.5px;
+}
+
+h1 {
+	margin-top: 18px;
+	font-size: clamp(3.6rem, 7vw, 5.8rem);
+	line-height: 0.9;
+}
+
+h1 em {
+	color: var(--coral);
+	font-style: normal;
+}
+
+.intro-copy {
+	max-width: 330px;
+	margin-top: 28px;
+	color: #c7cfdb;
+	font-size: 16px;
+	line-height: 1.65;
+}
+
+.pet-note {
+	display: flex;
+	gap: 14px;
+	margin-top: 64px;
+	padding: 18px 16px;
+	border-left: 3px solid var(--cyan);
+	background: #24334e;
+	color: #eaf4ee;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.pet-note strong {
+	color: var(--cyan);
+	font-family: 'DM Mono', monospace;
+	font-size: 11px;
+	text-transform: uppercase;
+}
+
+.note-icon {
+	color: var(--coral);
+	font-size: 24px;
+}
+
+.sparkles {
+	position: absolute;
+	right: 42px;
+	top: 48px;
+	color: var(--cyan);
+	font-size: 23px;
+}
+
+/* Bảng sáng chứa các điều khiển đăng nhập hoặc đăng ký. */
+.form-panel {
+	padding: 56px 64px 48px;
+}
+
+.panel-topline {
+	display: flex;
+	justify-content: space-between;
+	padding-bottom: 22px;
+	border-bottom: 1px solid var(--line);
+}
+
+.heart-line {
+	color: var(--coral);
+	font-size: 23px;
+}
+
+h2 {
+	margin-top: 38px;
+	font-size: clamp(2rem, 4vw, 3rem);
+	line-height: 1;
+}
+
+.form-intro {
+	margin-top: 12px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+form {
+	margin-top: 34px;
+}
+
+/* Đặt trường tên và họ cạnh nhau trên màn hình rộng. */
+.field-row {
+	display: flex;
+	justify-content: space-between  ;
+    align-items: center;
+}
+
+/* Xếp nhãn và ô nhập thành một trường biểu mẫu. */
+.field-group {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 18px;
+}
+
+label {
+	font: 500 12px/1.2 'DM Mono', monospace;
+	text-transform: uppercase;
+}
+
+/* Giao diện dùng chung cho ô nhập chữ, email và mật khẩu. */
+input[type='text'], input[type='email'], input[type='password'] {
+	width: 100%;
+	padding: 14px 13px;
+	border: 1.5px solid #bcbebd;
+	border-radius: 2px;
+	outline: none;
+	color: var(--ink);
+	background: #fffdf8;
+	font: 15px 'Space Grotesk', sans-serif;
+	transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input::placeholder {
+	color: #a1a6af;
+}
+
+input:focus {
+	border-color: var(--ink);
+	box-shadow: 4px 4px 0 var(--cyan);
+}
+
+/* Bố cục cho ô chọn nhận tin cập nhật tùy chọn. */
+.check-label {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 24px 0 28px;
+	color: var(--muted);
+	font: 13px 'Space Grotesk', sans-serif;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.check-label input {
+	position: absolute;
+	opacity: 0;
+}
+
+.check-box {
+	width: 18px;
+	height: 18px;
+	flex: 0 0 18px;
+	border: 1.5px solid var(--ink);
+	background: #fffdf8;
+}
+
+.check-label input:checked + .check-box {
+	background: var(--coral);
+	box-shadow: inset 0 0 0 4px #fffdf8;
+}
+
+/* Giao diện chung và hiệu ứng nhấn cho nút xác thực. */
+button {
+	width: 100%;
+	padding: 16px 18px;
+	border: 2px solid var(--ink);
+	border-radius: 2px;
+	background: var(--yellow);
+	color: var(--ink);
+	font: 600 15px 'Space Grotesk', sans-serif;
+	cursor: pointer;
+	box-shadow: 4px 4px 0 var(--ink);
+	transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+button span {
+	margin-left: 8px;
+	font-size: 20px;
+	vertical-align: -1px;
+}
+
+button:hover, button:focus-visible {
+	transform: translate(2px, 2px);
+	box-shadow: 2px 2px 0 var(--ink);
+}
+
+.login-prompt {
+	margin-top: 28px;
+	color: var(--muted);
+	text-align: center;
+	font-size: 13px;
+}
+
+a {
+	color: var(--ink);
+	font-weight: 600;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+/* Chuyển thẻ hai cột thành bố cục dọc trên thiết bị di động. */
+@media (max-width: 760px) {
+	body {
+		padding: 24px 14px;
+	}
+
+	.register-shell {
+		display: block;
+		box-shadow: 7px 7px 0 var(--ink);
+	}
+
+	.shop-intro {
+		min-height: auto;
+		padding: 32px 28px 38px;
+	}
+
+	.shop-mark {
+		margin-bottom: 38px;
+	}
+
+	h1 {
+		font-size: clamp(3.3rem, 16vw, 5rem);
+	}
+
+	.intro-copy {
+		max-width: 290px;
+	}
+
+	.pet-note {
+		margin-top: 36px;
+	}
+
+	.form-panel {
+		padding: 36px 28px 34px;
+	}
+}
+
+/* Thu gọn bố cục trường tên ở chiều rộng nhỏ nhất. */
+@media (max-width: 430px) {
+	.field-row {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+}
+
+/* Tạo khoảng cách giữa nhóm trường đăng nhập/đăng ký và tiêu đề. */
+.login-form{
+	margin-top: 30px;
+}
+
+.register-form{
+	margin-top: 30px;
+}

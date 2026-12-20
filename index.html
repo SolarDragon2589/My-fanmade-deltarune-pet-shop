@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITEMS! | Deltarune Pet Shop</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Phần đầu trang gồm thương hiệu, trạng thái cửa hàng, menu và số lượng giỏ hàng. -->
+    <header class="header">
+        <a class="brand" href="home.html" aria-label="Items pet shop home"><span class="brand-mark">♥</span><span class="brand-name">ITEMS<span class="brand-dot">!</span><small>PET SHOP / DARK WORLD</small></span></a>
+        <span class="shop-status"><i></i> SHOP OPEN</span>
+        <nav class="nav-links" aria-label="Main navigation"><a class="active" href="#shop"><span>01</span> Shop</a><a href="#care"><span>02</span> Pet care</a><a href="register.html"><span>03</span> Join the party</a></nav>
+        <button class="cart-button" id="cart-button" type="button" aria-label="Shopping basket"><span aria-hidden="true">▣</span> BASKET <b id="basket-count">0</b></button>
+    </header>
+
+    <!-- Nội dung chính của trang cửa hàng. -->
+    <main>
+        <!-- Phần giới thiệu cửa hàng và hình thú cưng trang trí. -->
+        <section class="hero" id="shop">
+            <div class="hero-copy"><p class="eyebrow">DARK WORLD PET SUPPLIES / OPEN 24H</p><h1>GOOD ITEMS<br><em>FOR GOOD PETS.</em></h1><p class="hero-text">Snacks, toys, and healing supplies for every fluffy, feathery, or slightly spooky friend.</p><a class="hero-link" href="#products">Browse the shelves <span>↓</span></a></div>
+            <div class="hero-art" aria-label="A happy pet waiting for a treat" role="img"><div class="star star-one">✦</div><div class="star star-two">✧</div><div class="pet-face"><span class="ear left-ear"></span><span class="ear right-ear"></span><span class="eye left-eye"></span><span class="eye right-eye"></span><span class="nose"></span><span class="mouth"></span></div><div class="speech">MY PET<br>DESERVES IT!</div></div>
+        </section>
+
+        <!-- Tiêu đề kho hàng, nút lọc danh mục và các thẻ sản phẩm. -->
+        <section class="shop-section" id="products"><div class="section-heading"><div><p class="eyebrow">TODAY'S INVENTORY</p><h2>Pick a little something</h2></div><div class="filter-row" aria-label="Product categories"><button class="filter" type="button"><a href="./home.html">All items</a> </button><button class="filter active-filter" type="button"><a href="./index.html">Other product</a></button><button class="filter" type="button">Care</button></div></div>
+
+            <!-- Mỗi sản phẩm lưu tên và giá trong data attribute để home.js sử dụng. -->
+            <div class="product-grid" id="product-grid">
+                <article class="product" data-name="Dark Candy" data-price="40">
+                    <div class="product-image photo candy-image">
+                        <img src="./img/images-removebg-preview.png" alt="Dark Candy pet treat">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">FOOD / FAN FAVORITE</p>
+                        <h3>Dark Candy</h3>
+                        <p>A dark, chewy treat that refreshes a pet's energy.</p>
+                    <div class="product-bottom"><strong>50G</strong><span class="price">50 <small>G</small></span><button class="add-button" type="button" data-name="Dark Candy" data-price="50" aria-label="Add Dark Candy to basket">+</button></div></div></article>
+                </article>
+
+                <article class="product" data-name="Butterscotch-Cinnamon Pie" data-price="40">
+                    <div class="product-image photo pie-image">
+                        <img src="./img/Butterscotch_Pie_item_full.webp" alt="Butterscotch-Cinnamon Pie pet treat">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">FOOD / FAN FAVORITE</p>
+                        <h3>Butterscotch-Cinnamon Pie</h3>
+                        <p>A warm homemade pie that fills a pet with comfort.</p>
+                    <div class="product-bottom"><strong>100G</strong><span class="price">100 <small>G</small></span><button class="add-button" type="button" data-name="Butterscotch-Cinnamon Pie" data-price="100" aria-label="Add Butterscotch-Cinnamon Pie to basket">+</button></div></div></article>
+                </article>
+
+                <article class="product" data-name="Kawkaw" data-price="40">
+                    <div class="product-image photo">
+                        <img src="./img/images.jfif" alt="Kawkaw pet treat">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">FOOD / FAN FAVORITE</p>
+                        <h3>Kawkaw</h3>
+                        <p>A warm little treat for pets who have had a long adventure.</p>
+                        <div class="product-bottom"><strong>40G</strong><span class="price">40 <small>G</small></span><button class="add-button" type="button" data-name="Kawkaw" data-price="40" aria-label="Add Kawkaw to basket">+</button></div></div></article>
+                    </article>
+
+                <article class="product" data-name="Choco Diamond" data-price="60">
+                    <div class="product-image photo choco-image">
+                        <img src="./img/image-removebg-preview.png" alt="Choco Diamond pet treat">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">FOOD / SWEET TREASURE</p>
+                        <h3>Choco Diamond</h3>
+                        <p>A rich chocolate treat with the sparkle of a Dark World gem.</p>
+                        <div class="product-bottom"><strong>60G</strong><span class="price">60 <small>G</small></span><button class="add-button" type="button" data-name="Choco Diamond" data-price="60" aria-label="Add Choco Diamond to basket">+</button></div></div></article>
+                    </article>
+
+                <article class="product" data-name="Spin Cake" data-price="80">
+                    <div class="product-image photo cake-image">
+                        <img src="./img/images-removebg-preview.png" alt="Spin Cake pet treat">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">FOOD / BAKER'S SPECIAL</p>
+                        <h3>Spin Cake</h3>
+                        <p>A fluffy cake baked with enough sweetness to lift any party.</p>
+                        <div class="product-bottom"><strong>80G</strong><span class="price">80 <small>G</small></span><button class="add-button" type="button" data-name="Spin Cake" data-price="80" aria-label="Add Spin Cake to basket">+</button></div></div></article>
+                    </article>
+
+                <article class="product" data-name="Glowshard" data-price="120">
+                    <div class="product-image photo shard-image">
+                        <img src="./img/glow.png" alt="Glowshard pet treat">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-type">CARE / LIGHT IN THE DARK</p>
+                        <h3>Glowshard</h3>
+                        <p>A radiant shard that brings a little light to a long journey.</p>
+                        <div class="product-bottom"><strong>120G</strong><span class="price">120 <small>G</small></span><button class="add-button" type="button" data-name="Glowshard" data-price="120" aria-label="Add Glowshard to basket">+</button></div></div></article>
+                    </article>
+            </div>
+            <div class="show-more-wrap">
+                <button class="show-more-button" id="show-more-button" type="button">Show more <span aria-hidden="true">↓</span></button>
+                <button class="show-more-button show-less-button" id="show-less-button" type="button" hidden>Show less <span aria-hidden="true">↑</span></button>
+            </div>
+        </section>
+
+        <!-- Lời nhắn của chủ cửa hàng hiển thị bên dưới danh sách sản phẩm. -->
+        <section class="care-strip" id="care"><span class="care-mark">♥</span><div><p class="eyebrow">A NOTE FROM THE SHOPKEEPER</p><h2>Keep your party healthy.</h2></div><p>Every order comes with a tiny care card, because even heroes need to remember snack time.</p></section>
+    </main>
+    <!-- Chân trang đơn giản của website. -->
+    <footer><span>ITEMS! PET SHOP</span><span>Made for the Dark World <b>♥</b></span></footer>
+    <!-- Tải các thao tác với sản phẩm và giỏ hàng sau khi các phần tử đã tồn tại. -->
+ <script src="./index.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Dark World | Deltarune Pet Shop</title>
+    <link rel="stylesheet" href="authstyle.css">
+</head>
+<body>
+    <!-- Bố cục xác thực hai cột, dùng chung với trang đăng ký. -->
+    <div class="register-shell">
+        <!-- Bảng giới thiệu cửa hàng mang tính trang trí. -->
+        <div class="shop-intro" aria-labelledby="shop-title">
+            <p></p>
+        </div>
+
+        <!-- Bảng chứa các trường đăng nhập. -->
+        <div class="form-panel" aria-labelledby="register-title">
+            <!-- Nhãn nhỏ và biểu tượng trái tim trang trí ở đầu biểu mẫu. -->
+            <div class="panel-topline">
+                <span>MEMBER</span>
+                <span class="heart-line" aria-hidden="true">♡</span>
+            </div>
+            <h2 id="register-title">Login account</h2>
+            <p class="form-intro">Make a profile for you and your future best friend.</p>
+
+            <!-- login.js đọc các ô nhập này khi người dùng nhấn nút. -->
+            <div class="login-form">
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="you@darkworld.com" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Choose a password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                </div>
+
+                <button type="button" id="btnLogin">Login <span aria-hidden="true">→</span></button>
+            </div>
+
+            <p class="login-prompt">Don't have an account? <a href="./register.html">Register here</a></p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

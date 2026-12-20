@@ -1,0 +1,68 @@
+/* Xóa khoảng cách mặc định và dùng box-sizing cho bố cục biểu mẫu cũ. */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Căn biểu mẫu cũ vào giữa màn hình theo cả hai chiều. */
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Căn giữa từng hàng điều khiển của biểu mẫu. */
+.form-control{
+    display:flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Tạo khung cố định có viền cho biểu mẫu cũ. */
+.container{
+    border: 1px solid white;
+    width: 500px;
+    height: 500px;
+    border-radius: 16px;
+
+}
+
+/* Căn giữa tiêu đề của biểu mẫu cũ. */
+.container h1{
+    text-align: center;
+    padding-top: 40px;
+}
+
+.form-control{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Đặt kích thước và hình dạng cho các ô nhập cũ. */
+.form-control input{
+    width: 250px;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* Tạo kiểu cho nút gửi màu đỏ của biểu mẫu cũ. */
+.form-control button{
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Làm mờ nút cũ khi rê chuột lên. */
+.form-control button:hover{
+    opacity: 0.5;
+    
+}
+
+

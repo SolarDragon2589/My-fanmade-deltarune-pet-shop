@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BASKET! | Deltarune Pet Shop</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="basket.css">
+</head>
+
+<body>
+
+        <!-- =========================
+            PHẦN ĐẦU TRANG
+        ========================= -->
+
+    <!-- Phần đầu trang dùng chung; các liên kết giúp khách quay lại trang khác. -->
+    <header class="header">
+
+        <a
+            class="brand"
+            href="index.html"
+            aria-label="Items pet shop home"
+        >
+            <span class="brand-mark">♥</span>
+
+            <span class="brand-name">
+                ITEMS<span class="brand-dot">!</span>
+                <small>PET SHOP / DARK WORLD</small>
+            </span>
+        </a>
+
+        <span class="shop-status">
+            <i></i> SHOP OPEN
+        </span>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="home.html">
+                <span>01</span> Shop
+            </a>
+
+            <a href="index.html#care">
+                <span>02</span> Pet care
+            </a>
+
+            <a href="register.html">
+                <span>03</span> Join the party
+            </a>    
+        </nav>
+
+        <a
+            class="cart-button"
+            href="basket.html"
+            aria-label="Shopping basket"
+        >
+            <span aria-hidden="true">▣</span>
+            BASKET
+            <b id="basket-count">0</b>
+        </a>
+
+    </header>
+
+
+        <!-- =========================
+            NỘI DUNG CHÍNH
+        ========================= -->
+
+    <main class="basket-page">
+
+        <!-- Tiêu đề giỏ hàng và liên kết quay lại danh sách sản phẩm. -->
+        <div class="basket-heading">
+
+            <div>
+                <p class="eyebrow">
+                    YOUR DARK WORLD SHOPPING BAG
+                </p>
+
+                <h1>
+                    YOUR <em>BASKET.</em>
+                </h1>
+            </div>
+
+            <a
+                class="back-link"
+                href="index.html#products"
+            >
+                ← Continue shopping
+            </a>
+
+        </div>
+
+
+        <div class="basket-layout">
+
+            <!-- SẢN PHẨM -->
+
+            <!-- JavaScript thêm một article vào đây cho mỗi sản phẩm trong giỏ. -->
+            <section id="basket-items" class="basket-items">
+                <!-- Sản phẩm được tạo bằng JavaScript. -->
+            </section>
+
+
+            <!-- TỔNG ĐƠN HÀNG -->
+
+            <!-- Giá trị tổng kết và thao tác giỏ hàng được cập nhật bởi script bên dưới. -->
+            <aside class="basket-summary">
+
+                <h2>Order summary</h2>
+
+                <div class="summary-row">
+                    <span>ITEMS</span>
+                    <span id="summary-items">0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>SUBTOTAL</span>
+                    <span id="summary-subtotal">0 G</span>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <strong>TOTAL</strong>
+                    <strong id="summary-total">0 G</strong>
+                </div>
+
+                <button
+                    class="checkout-button"
+                    type="button"
+                    id="checkout-button"
+                >
+                    Continue to checkout →
+                </button>
+
+                <button
+                    class="clear-button"
+                    type="button"
+                    id="clear-button"
+                >
+                    Empty basket
+                </button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+        <!-- =========================
+            CHÂN TRANG
+        ========================= -->
+
+    <!-- Chân trang dùng chung của cửa hàng. -->
+    <footer>
+        <span>ITEMS! PET SHOP</span>
+
+        <span>
+            Made for the Dark World
+            <b>♥</b>
+        </span>
+    </footer>
+
+
+        <!-- =========================
+            JAVASCRIPT
+        ========================= -->
+
+    <!-- Logic giỏ hàng đặt trực tiếp ở đây vì chỉ dùng cho trang này. -->
+    <script>
+        // Dùng cùng khóa lưu trữ với home.js để hai trang chia sẻ một giỏ hàng.
+        const basketKey = 'petShopBasket';
+
+        // Lưu tham chiếu đến các phần tử nhận dữ liệu sản phẩm và tổng tiền.
+        const basketItems =
+            document.getElementById('basket-items'); // danh sách sản phẩm trong giỏ
+
+        const basketCount =
+            document.getElementById('basket-count');
+
+        const summaryItems =
+            document.getElementById('summary-items');
+
+        const summarySubtotal =
+            document.getElementById('summary-subtotal');
+
+        const summaryTotal =
+            document.getElementById('summary-total');
+
+        const clearButton =
+            document.getElementById('clear-button');
+
+        const checkoutButton =
+            document.getElementById('checkout-button');
+
+
+        /* =========================
+           ĐỌC GIỎ HÀNG
+        ========================= */
+
+        // Đọc giỏ hàng đã lưu một cách an toàn từ bộ nhớ cục bộ.
+        function getBasket() {
+            try {
+                const saved = JSON.parse(
+                    localStorage.getItem(basketKey) || '[]' // lấy dữ liệu từ bộ nhớ cục bộ
+                );
+
+                return Array.isArray(saved) ? saved : [];
+
+            } catch (error) {
+                return [];
+            }
+        }
+
+
+        /* =========================
+           LƯU GIỎ HÀNG
+        ========================= */
+
+        // Lưu giỏ hàng hiện tại sau mỗi thay đổi số lượng hoặc xóa sản phẩm.
+        function saveBasket(items) {
+            localStorage.setItem(
+                basketKey, 
+                JSON.stringify(items) // lưu dữ liệu vào bộ nhớ cục bộ
+            );
+        }
+
+
+        /* =========================
+           CẬP NHẬT BỘ ĐẾM
+        ========================= */
+
+        // Cập nhật bộ đếm trên đầu trang từ số lượng trong giỏ hiện tại.
+        function updateBasketCount(items) {
+
+            const total = items.reduce(
+                (sum, item) =>
+                    sum + Number(item.quantity || 0),
+                0
+            );
+
+            basketCount.textContent = total;
+        }
+
+
+        /* =========================
+           HIỂN THỊ GIỎ HÀNG
+        ========================= */
+
+        // Dựng lại danh sách hiển thị và phần tổng kết từ dữ liệu đã lưu.
+        function renderBasket() { // hiển thị sản phẩm trong giỏ
+
+            const items = getBasket();
+
+            basketItems.innerHTML = '';
+
+            updateBasketCount(items);
+
+
+            /* Hiển thị thông báo giỏ rỗng khi không có sản phẩm đã lưu. */
+
+            if (!items.length) {
+
+                basketItems.innerHTML = `
+                    <div class="empty-basket">
+
+                        <div class="empty-icon">♡</div>
+
+                        <h2>Your basket is empty!</h2>
+
+                        <p>
+                            Looks like your pet hasn't
+                            picked anything yet.
+                        </p>
+
+                        <a
+                            class="shop-button"
+                            href="home.html#products"
+                        >
+                            Browse pet items →
+                        </a>
+
+                    </div>
+                `;
+
+                summaryItems.textContent = '0';
+                summarySubtotal.textContent = '0 G';
+                summaryTotal.textContent = '0 G';
+
+                return;
+            }
+
+
+            let totalItems = 0;
+            let totalPrice = 0;
+
+
+            /* Tạo một dòng hiển thị cho mỗi sản phẩm đã lưu. */
+
+            items.forEach((item, index) => {
+
+                const quantity =
+                    Number(item.quantity || 0);
+
+                const price =
+                    Number(item.price || 0);
+
+                const itemTotal =
+                    price * quantity;
+
+                totalItems += quantity;
+                totalPrice += itemTotal;
+
+                const image = item.image || './img/images.jfif';
+
+
+                const article =
+                    document.createElement('article');
+
+                article.className = 'basket-item';
+
+
+                article.innerHTML = `
+                    <div class="basket-item-image">
+                        <img
+                            src="${image}"
+                            alt="${item.name}"
+                        >
+                    </div>
+
+                    <div class="basket-item-info">
+
+                        <p class="basket-item-type">
+                            PET ITEM
+                        </p>
+
+                        <h3>
+                            ${item.name}
+                        </h3>
+
+                        <p class="basket-item-price">
+                            ${price} G each
+                        </p>
+
+                        <div class="quantity-controls">
+
+                            <button
+                                class="quantity-button decrease"
+                                type="button"
+                                data-index="${index}"
+                            >
+                                −
+                            </button>
+
+                            <span class="quantity">
+                                ${quantity}
+                            </span>
+
+                            <button
+                                class="quantity-button increase"
+                                type="button"
+                                data-index="${index}"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <div class="basket-item-total">
+                            ${itemTotal} G
+                        </div>
+
+                        <button
+                            class="remove-button"
+                            type="button"
+                            data-index="${index}"
+                        >
+                            Remove
+                        </button>
+                    </div>
+                `;
+
+
+                basketItems.appendChild(article);
+            });
+
+
+            /* Đưa số lượng và tổng giá đã tính vào phần tổng kết. */
+
+            summaryItems.textContent =
+                totalItems;
+
+            summarySubtotal.textContent =
+                `${totalPrice} G`;
+
+            summaryTotal.textContent =
+                `${totalPrice} G`;
+
+
+            /* Giảm số lượng và xóa sản phẩm khi số lượng của nó giảm về một. */
+
+            // Tăng số lượng của sản phẩm được chọn.
+            document
+                .querySelectorAll('.decrease')
+                .forEach((button) => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            const index =
+                                Number(button.dataset.index);
+
+                            const items =
+                                getBasket();
+
+                            if (
+                                items[index] &&
+                                items[index].quantity > 1
+                            ) {
+                                items[index].quantity -= 1;
+                            } else {
+                                items.splice(index, 1);
+                            }
+
+                            saveBasket(items);
+
+                            renderBasket();
+                        }
+                    );
+                });
+
+
+            document
+                .querySelectorAll('.increase') // tăng số lượng sản phẩm
+                .forEach((button) => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            const index =
+                                Number(button.dataset.index);
+
+                            const items =
+                                getBasket();
+
+                            if (items[index]) {
+                                items[index].quantity += 1;
+                            }
+
+                            saveBasket(items);
+
+                            renderBasket();
+                        }
+                    );
+                });
+
+
+            /* Xóa hoàn toàn sản phẩm khỏi giỏ hàng đã lưu. */
+
+            document
+                .querySelectorAll('.remove-button')
+                .forEach((button) => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            const index =
+                                Number(button.dataset.index);
+
+                            const items =
+                                getBasket();
+
+                            items.splice(index, 1); // xóa sản phẩm
+
+                            saveBasket(items);
+
+                            renderBasket();
+                        }
+                    );
+                });
+        }
+
+
+          /* Xóa toàn bộ giỏ hàng sau khi yêu cầu khách xác nhận. */
+
+        clearButton.addEventListener(
+            'click',
+            () => {
+
+                const items = getBasket();
+
+                if (!items.length) {
+                    return;
+                }
+
+                const confirmed =
+                    window.confirm(
+                        'Empty your entire basket?'
+                    );
+
+                if (!confirmed) {
+                    return;
+                }
+
+                localStorage.removeItem(basketKey);
+
+                renderBasket();
+            }
+        );
+
+
+          /* Thanh toán hiện chỉ là nút mẫu thông báo rằng chức năng chưa hoàn tất. */
+
+        checkoutButton.addEventListener(
+            'click',
+            () => {
+
+                const items = getBasket();
+
+                if (!items.length) {
+                    window.alert(
+                        'Your basket is empty!'
+                    );
+
+                    return;
+                }
+
+                window.alert(
+                    'Checkout is not available yet!'
+                );
+            }
+        );
+
+
+          /* Hiển thị giỏ hàng đã lưu một lần khi trang vừa tải. */
+
+        renderBasket();
+    </script>
+
+</body>
+</html>
+

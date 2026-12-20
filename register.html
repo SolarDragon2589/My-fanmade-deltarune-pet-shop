@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Dark World | Deltarune Pet Shop</title>
+    <link rel="stylesheet" href="authstyle.css">
+</head>
+<body>
+    <!-- Bố cục xác thực hai cột, dùng chung với trang đăng nhập. -->
+    <div class="register-shell">
+        <!-- Bảng giới thiệu cửa hàng mang tính trang trí. -->
+        <div class="shop-intro" aria-labelledby="shop-title">
+            <p></p>
+        </div>
+
+        <!-- Bảng chứa các trường đăng ký. -->
+        <div class="form-panel" aria-labelledby="register-title">
+            <!-- Nhãn nhỏ và biểu tượng trái tim trang trí ở đầu biểu mẫu. -->
+            <div class="panel-topline">
+                <span>NEW MEMBER</span>
+                <span class="heart-line" aria-hidden="true">♡</span>
+            </div>
+            <h2 id="register-title">Create your account</h2>
+            <p class="form-intro">Make a profile for you and your future best friend.</p>
+
+            <!-- register.js đọc các trường đăng ký này. -->
+            <div class="register-form">
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="first-name">First name</label>
+                        <input type="text" id="first-name" name="first-name" placeholder="Kris" required>
+                    </div>
+                    <div class="field-group">
+                        <label for="last-name">Last name</label>
+                        <input type="text" id="last-name" name="last-name" placeholder="Dreemurr" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="you@darkworld.com" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Choose a password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+                </div>
+
+                <!-- Tùy chọn nhận tin cập nhật từ cửa hàng. -->
+                <label class="check-label" for="updates">
+                    <input type="checkbox" id="updates" name="updates">
+                    <span class="check-box" aria-hidden="true"></span>
+                    Send me shop updates and pet pictures
+                </label>
+
+                <button type="button" id="btnRegister">Enter the shop <span aria-hidden="true">→</span></button>
+            </div>
+
+            <p class="login-prompt">Already a member? <a href="./login.html">Log in here</a></p>
+        </div>
+    </div>
+    <script src="register.js"></script>
+</body>
+</html>

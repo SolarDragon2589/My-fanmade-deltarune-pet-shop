@@ -1,0 +1,359 @@
+/* Bố cục và tiêu đề của trang giỏ hàng. */
+/* =========================
+    TRANG GIỎ HÀNG
+========================= */
+
+.basket-page {
+    min-height: calc(100vh - 82px);
+    padding: 80px 9vw 100px;
+}
+
+.basket-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+
+    margin-bottom: 40px;
+}
+
+.basket-heading h1 {
+    margin-top: 12px;
+
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.9;
+    letter-spacing: -4px;
+}
+
+.basket-heading h1 em {
+    color: var(--coral);
+    font-style: normal;
+}
+
+.back-link {
+    display: inline-flex;
+    gap: 10px;
+
+    padding-bottom: 7px;
+
+    border-bottom: 2px solid var(--ink);
+
+    font: 500 11px 'DM Mono', monospace;
+    text-transform: uppercase;
+}
+
+.back-link:hover {
+    color: var(--coral);
+}
+
+.basket-layout {
+    /* Đặt danh sách sản phẩm và tổng kết cố định cạnh nhau trên desktop. */
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+    align-items: start;
+}
+
+.basket-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.basket-item {
+    /* Các cột chứa ảnh thu nhỏ, thông tin sản phẩm và tổng tiền từng món. */
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    gap: 20px;
+
+    padding: 16px;
+
+    border: 2px solid var(--ink);
+
+    background: #fffdf8;
+
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.basket-item-image {
+    display: grid;
+    place-items: center;
+
+    width: 100px;
+    height: 100px;
+
+    overflow: hidden;
+
+    border: 2px solid var(--ink);
+
+    background: var(--yellow);
+}
+
+.basket-item-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.basket-item-info h3 {
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+.basket-item-type {
+    margin-bottom: 7px;
+
+    color: var(--coral);
+
+    font: 500 9px 'DM Mono', monospace;
+    text-transform: uppercase;
+}
+
+.basket-item-price {
+    margin-top: 8px;
+
+    color: var(--muted);
+
+    font: 11px 'DM Mono', monospace;
+}
+
+.quantity-controls {
+    /* Gom nút giảm, số lượng và nút tăng thành một nhóm. */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+.quantity-button {
+    width: 28px;
+    height: 28px;
+
+    border: 2px solid var(--ink);
+
+    background: var(--yellow);
+    color: var(--ink);
+
+    font-size: 18px;
+    line-height: 1;
+}
+
+.quantity-button:hover {
+    background: var(--coral);
+}
+
+.quantity {
+    min-width: 25px;
+
+    text-align: center;
+
+    font: 500 11px 'DM Mono', monospace;
+}
+
+.basket-item-total {
+    text-align: right;
+
+    font: 700 20px 'DM Mono', monospace;
+}
+
+.remove-button {
+    display: block;
+
+    margin-top: 12px;
+    margin-left: auto;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--muted);
+
+    font: 9px 'DM Mono', monospace;
+    text-transform: uppercase;
+}
+
+.remove-button:hover {
+    color: var(--coral);
+}
+
+/* =========================
+    TỔNG ĐƠN HÀNG
+========================= */
+
+.basket-summary {
+    /* Giữ phần tổng tiền luôn thấy khi khách cuộn qua nhiều sản phẩm. */
+    position: sticky;
+    top: 105px;
+
+    padding: 25px;
+
+    border: 2px solid var(--ink);
+
+    background: var(--ink);
+    color: var(--cream);
+
+    box-shadow: 7px 7px 0 var(--coral);
+}
+
+.basket-summary h2 {
+    margin-bottom: 25px;
+
+    font-size: 26px;
+    letter-spacing: -1px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-top: 1px solid #465066;
+
+    font: 11px 'DM Mono', monospace;
+}
+
+.summary-total {
+    margin-top: 8px;
+    padding-top: 18px;
+
+    border-top: 2px solid var(--cream);
+
+    font-size: 18px;
+}
+
+.checkout-button {
+    width: 100%;
+
+    margin-top: 22px;
+    padding: 13px;
+
+    border: 2px solid var(--yellow);
+
+    background: var(--yellow);
+    color: var(--ink);
+
+    font: 700 11px 'DM Mono', monospace;
+    text-transform: uppercase;
+
+    box-shadow: 3px 3px 0 #080e1a;
+}
+
+.checkout-button:hover {
+    background: var(--coral);
+    border-color: var(--coral);
+}
+
+.clear-button {
+    width: 100%;
+
+    margin-top: 15px;
+    padding: 10px;
+
+    border: 1px solid #657087;
+
+    background: transparent;
+    color: #c7cfdb;
+
+    font: 10px 'DM Mono', monospace;
+    text-transform: uppercase;
+}
+
+.clear-button:hover {
+    border-color: var(--cream);
+    color: var(--cream);
+}
+
+/* =========================
+    GIỎ HÀNG RỖNG
+========================= */
+
+.empty-basket {
+    /* Căn giữa thông báo khi không có sản phẩm được lưu. */
+    padding: 70px 30px;
+
+    border: 2px dashed var(--ink);
+
+    text-align: center;
+}
+
+.empty-basket .empty-icon {
+    margin-bottom: 15px;
+
+    color: var(--coral);
+
+    font-size: 50px;
+}
+
+.empty-basket h2 {
+    margin-bottom: 10px;
+
+    font-size: 30px;
+}
+
+.empty-basket p {
+    margin-bottom: 25px;
+
+    color: var(--muted);
+}
+
+.shop-button {
+    display: inline-block;
+
+    padding: 12px 18px;
+
+    border: 2px solid var(--ink);
+
+    background: var(--yellow);
+
+    font: 500 11px 'DM Mono', monospace;
+    text-transform: uppercase;
+
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.shop-button:hover {
+    background: var(--coral);
+}
+
+/* =========================
+    DI ĐỘNG
+========================= */
+
+@media (max-width: 760px) {
+    /* Xếp phần tổng kết xuống dưới và thu gọn dòng sản phẩm trên màn hình nhỏ. */
+    .basket-page {
+        padding: 60px 8vw 75px;
+    }
+
+    .basket-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .basket-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .basket-summary {
+        position: static;
+    }
+
+    .basket-item {
+        grid-template-columns: 75px 1fr;
+        gap: 15px;
+    }
+
+    .basket-item-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .basket-item-total {
+        grid-column: 2;
+
+        text-align: left;
+    }
+}
