@@ -66,7 +66,40 @@ backgroundSound.volume = 0.15;
 hoverSound.volume = 1;
 clickSound.volume = 1;
 
-backgroundSound.play().catch(() => {});
+const backgroundPositionKey = 'petShopBackgroundPosition';
+
+function saveBackgroundPosition() {
+    if (!backgroundSound.duration) return;
+
+    sessionStorage.setItem(backgroundPositionKey, JSON.stringify({
+        time: backgroundSound.currentTime,
+        savedAt: Date.now()
+    }));
+}
+
+function restoreBackgroundPosition() {
+    const saved = JSON.parse(sessionStorage.getItem(backgroundPositionKey) || 'null');
+    const applyPosition = () => {
+        if (saved && Number.isFinite(saved.time)) {
+            const elapsed = Math.max(0, (Date.now() - (saved.savedAt || Date.now())) / 1000);
+            backgroundSound.currentTime = (saved.time + elapsed) % backgroundSound.duration;
+        }
+        backgroundSound.play().catch(() => {});
+    };
+
+    if (backgroundSound.readyState >= 1) {
+        applyPosition();
+    } else {
+        backgroundSound.addEventListener('loadedmetadata', applyPosition, { once: true });
+    }
+}
+
+restoreBackgroundPosition();
+
+window.addEventListener('pagehide', saveBackgroundPosition);
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveBackgroundPosition();
+});
 
 let uiAudioContext;
 

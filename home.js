@@ -13,13 +13,48 @@ if (hoverSound) hoverSound.volume = 1;
 if (clickSound) clickSound.volume = 1;
 if (backgroundSound) backgroundSound.volume = 0.15;
 
+const backgroundPositionKey = 'petShopBackgroundPosition';
+
+function saveBackgroundPosition() {
+    if (!backgroundSound || !backgroundSound.duration) return;
+
+    sessionStorage.setItem(backgroundPositionKey, JSON.stringify({
+        time: backgroundSound.currentTime,
+        savedAt: Date.now()
+    }));
+}
+
+function restoreBackgroundPosition() {
+    if (!backgroundSound) return;
+
+    const saved = JSON.parse(sessionStorage.getItem(backgroundPositionKey) || 'null');
+    const applyPosition = () => {
+        if (saved && Number.isFinite(saved.time)) {
+            const elapsed = Math.max(0, (Date.now() - (saved.savedAt || Date.now())) / 1000);
+            backgroundSound.currentTime = (saved.time + elapsed) % backgroundSound.duration;
+        }
+        startBackgroundSound();
+    };
+
+    if (backgroundSound.readyState >= 1) {
+        applyPosition();
+    } else {
+        backgroundSound.addEventListener('loadedmetadata', applyPosition, { once: true });
+    }
+}
+
 function startBackgroundSound() {
     if (!backgroundSound) return;
 
     backgroundSound.play().catch(() => {});
 }
 
-startBackgroundSound();
+restoreBackgroundPosition();
+
+window.addEventListener('pagehide', saveBackgroundPosition);
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveBackgroundPosition();
+});
 
 let uiAudioContext;
 

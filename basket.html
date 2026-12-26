@@ -168,13 +168,22 @@
 
     <audio id="hover-sound" src="./sound/snd_menumove.wav" preload="auto"></audio>
     <audio id="click-sound" src="./sound/select.mp3" preload="auto"></audio>
+    <audio id="background-sound" src="./sound/43. Castle Funk (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox.mp3" preload="auto" autoplay loop></audio>
 
     <!-- Logic giỏ hàng đặt trực tiếp ở đây vì chỉ dùng cho trang này. -->
     <script>
         const hoverSound = document.getElementById('hover-sound');
         const clickSound = document.getElementById('click-sound');
+        const backgroundSound = document.getElementById('background-sound');
         hoverSound.volume = 1;
         clickSound.volume = 1;
+        backgroundSound.volume = 0.15;
+
+        function startBackgroundSound() {
+            backgroundSound.play().catch(() => {});
+        }
+
+        startBackgroundSound();
 
         let uiAudioContext;
 
@@ -232,6 +241,8 @@
             if (audioContext && audioContext.state === 'suspended') {
                 audioContext.resume();
             }
+
+            startBackgroundSound();
 
             [hoverSound, clickSound].forEach((sound) => {
                 sound.play()
