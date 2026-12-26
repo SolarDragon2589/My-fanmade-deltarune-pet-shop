@@ -2,13 +2,13 @@
 
 /* Bảng màu dùng chung cho hai trang xác thực. */
 :root {
-	--ink: #172238;
-	--muted: #657087;
-	--cream: #fff9ed;
-	--yellow: #ffd84d;
-	--coral: #ff806f;
-	--cyan: #9de6df;
-	--line: #d8d6d0;
+	--ink: #10082b;
+	--muted: #aaa5c7;
+	--cream: #f7f4ff;
+	--yellow: #f6df72;
+	--coral: #ff4fa3;
+	--cyan: #66d9ff;
+	--line: #cbc5dc;
 }
 
 /* Xóa khoảng cách mặc định và dùng cách tính kích thước ổn định. */
@@ -198,7 +198,7 @@ input[type='text'], input[type='email'], input[type='password'] {
 	border-radius: 2px;
 	outline: none;
 	color: var(--ink);
-	background: #fffdf8;
+	background: var(--cream);
 	font: 15px 'Space Grotesk', sans-serif;
 	transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -235,12 +235,12 @@ input:focus {
 	height: 18px;
 	flex: 0 0 18px;
 	border: 1.5px solid var(--ink);
-	background: #fffdf8;
+	background: var(--cream);
 }
 
 .check-label input:checked + .check-box {
 	background: var(--coral);
-	box-shadow: inset 0 0 0 4px #fffdf8;
+	box-shadow: inset 0 0 0 4px var(--cream);
 }
 
 /* Giao diện chung và hiệu ứng nhấn cho nút xác thực. */

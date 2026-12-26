@@ -71,7 +71,7 @@
 
     border: 2px solid var(--ink);
 
-    background: #fffdf8;
+    background: var(--cream);
 
     box-shadow: 5px 5px 0 var(--ink);
 }
@@ -210,7 +210,7 @@
 
     padding: 12px 0;
 
-    border-top: 1px solid #465066;
+    border-top: 1px solid var(--muted);
 
     font: 11px 'DM Mono', monospace;
 }
@@ -238,7 +238,7 @@
     font: 700 11px 'DM Mono', monospace;
     text-transform: uppercase;
 
-    box-shadow: 3px 3px 0 #080e1a;
+    box-shadow: 3px 3px 0 var(--ink);
 }
 
 .checkout-button:hover {
@@ -252,7 +252,7 @@
     margin-top: 15px;
     padding: 10px;
 
-    border: 1px solid #657087;
+    border: 1px solid var(--muted);
 
     background: transparent;
     color: #c7cfdb;

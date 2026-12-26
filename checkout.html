@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHECKOUT! | Deltarune Pet Shop</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="index.html" aria-label="Items pet shop home">
+            <span class="brand-mark">♥</span>
+            <span class="brand-name">ITEMS<span class="brand-dot">!</span><small>PET SHOP / DARK WORLD</small></span>
+        </a>
+        <a class="checkout-back" href="basket.html">← Back to basket</a>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-heading">
+            <p class="eyebrow">FINAL STOP</p>
+            <h1>CHECK<em>OUT</em></h1>
+        </div>
+
+        <div class="checkout-layout">
+            <form id="checkout-form" class="checkout-form">
+                <section>
+                    <h2>1. Traveler details</h2>
+                    <div class="form-grid">
+                        <label>Display name<input name="name" required autocomplete="name"></label>
+                        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>2. Delivery route</h2>
+                    <div class="form-grid">
+                        <label class="full-field">Address<input name="address" required autocomplete="street-address"></label>
+                        <label>City / Dark World<input name="city" required autocomplete="address-level2"></label>
+                        <label>Postal code<input name="postal" required autocomplete="postal-code"></label>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>3. Payment</h2>
+                    <p class="demo-note">Demo checkout — no real payment is processed.</p>
+                    <div class="payment-options">
+                        <label><input type="radio" name="payment" value="dark-coins" checked> Dark Coins</label>
+                        <label><input type="radio" name="payment" value="castle-card"> Castle Card</label>
+                    </div>
+                </section>
+
+                <button class="place-order-button" type="submit">Place demo order →</button>
+            </form>
+
+            <aside class="checkout-order">
+                <h2>YOUR ORDER</h2>
+                <div id="checkout-items" class="checkout-items"></div>
+                <div class="checkout-total">
+                    <span>TOTAL</span>
+                    <strong id="checkout-total">0 G</strong>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="order-success" class="order-success" hidden>
+        <div class="order-success-card">
+            <span class="success-mark">♥</span>
+            <h2>ORDER SENT!</h2>
+            <p>Your demo order is on its way through the Dark World.</p>
+            <a href="index.html">Return to shop</a>
+        </div>
+    </div>
+
+    <audio id="checkout-background-sound" src="./sound/43. Castle Funk (DELTARUNE Chapter 3+4 Soundtrack) - Toby Fox.mp3" preload="auto" autoplay loop></audio>
+
+    <script>
+        const backgroundSound = document.getElementById('checkout-background-sound');
+        backgroundSound.volume = 0.15;
+
+        function startBackgroundSound() {
+            backgroundSound.play().catch(() => {});
+        }
+
+        startBackgroundSound();
+        document.addEventListener('pointerdown', startBackgroundSound, { once: true });
+        document.addEventListener('keydown', startBackgroundSound, { once: true });
+
+        const basketKey = 'petShopBasket';
+
+        function getBasket() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(basketKey) || '[]');
+                return Array.isArray(saved) ? saved : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        const items = getBasket();
+        const itemsContainer = document.getElementById('checkout-items');
+        const totalElement = document.getElementById('checkout-total');
+
+        if (!items.length) {
+            itemsContainer.innerHTML = '<p class="checkout-empty">Your basket is empty.</p>';
+        } else {
+            let total = 0;
+            items.forEach((item) => {
+                const quantity = item.quantity || 1;
+                const itemTotal = item.price * quantity;
+                total += itemTotal;
+
+                const row = document.createElement('div');
+                row.className = 'checkout-item';
+                row.innerHTML = `
+                    <span>${item.name} × ${quantity}</span>
+                    <strong>${itemTotal} G</strong>
+                `;
+                itemsContainer.appendChild(row);
+            });
+            totalElement.textContent = `${total} G`;
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!items.length) {
+                window.alert('Your basket is empty!');
+                return;
+            }
+
+            localStorage.removeItem(basketKey);
+            document.getElementById('order-success').hidden = false;
+        });
+    </script>
+</body>
+</html>

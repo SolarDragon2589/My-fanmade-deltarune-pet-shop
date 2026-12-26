@@ -2,13 +2,13 @@
 
 /* Các biến thiết kế trung tâm được dùng trong toàn bộ giao diện cửa hàng. */
 :root {
-    --ink: #172238;
-    --muted: #657087;
-    --cream: #fff9ed;
-    --yellow: #ffd84d;
-    --coral: #ff806f;
-    --cyan: #9de6df;
-    --line: #d8d6d0;
+    --ink: #10082b;
+    --muted: #aaa5c7;
+    --cream: #f7f4ff;
+    --yellow: #f6df72;
+    --coral: #ff4fa3;
+    --cyan: #66d9ff;
+    --line: #cbc5dc;
 }
 
 /* Xóa thiết lập mặc định của trình duyệt và tính cả padding, border vào kích thước. */
@@ -173,7 +173,7 @@ button {
 
     font: 500 11px 'DM Mono', monospace;
 
-    box-shadow: 3px 3px 0 #080e1a;
+    box-shadow: 3px 3px 0 var(--ink);
 }
 
 .cart-button b {
@@ -499,7 +499,7 @@ button {
 
     border: 2px solid var(--ink);
 
-    background: #fffdf8;
+    background: var(--cream);
 
     box-shadow: 6px 6px 0 var(--ink);
 }

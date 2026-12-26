@@ -616,7 +616,7 @@
         );
 
 
-          /* Thanh toán hiện chỉ là nút mẫu thông báo rằng chức năng chưa hoàn tất. */
+          /* Chuyển sang trang thanh toán khi giỏ hàng có sản phẩm. */
 
         checkoutButton.addEventListener(
             'click',
@@ -632,9 +632,7 @@
                     return;
                 }
 
-                window.alert(
-                    'Checkout is not available yet!'
-                );
+                window.location.href = 'checkout.html';
             }
         );
 
