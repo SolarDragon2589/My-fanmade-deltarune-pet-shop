@@ -8,9 +8,11 @@ const productGrid = document.getElementById('product-grid');
 const hoverSound = document.getElementById('hover-sound');
 const clickSound = document.getElementById('click-sound');
 const backgroundSound = document.getElementById('background-sound');
+const lancerCookieSound = document.getElementById('lancer-cookie-sound');
 
 if (hoverSound) hoverSound.volume = 1;
 if (clickSound) clickSound.volume = 1;
+if (lancerCookieSound) lancerCookieSound.volume = 1;
 if (backgroundSound) backgroundSound.volume = 0.15;
 
 const backgroundPositionKey = 'petShopBackgroundPosition';
@@ -114,7 +116,7 @@ function unlockSounds() {
 
     startBackgroundSound();
 
-    [hoverSound, clickSound].forEach((sound) => {
+    [hoverSound, clickSound, lancerCookieSound].forEach((sound) => {
         if (!sound) return;
         sound.play()
             .then(() => {
@@ -207,6 +209,12 @@ productGrid.addEventListener('click', (event) => {
 
     if (!name) return;
 
+    if (name === 'Lancer Cookie' && lancerCookieSound) {
+        lancerCookieSound.pause();
+        lancerCookieSound.currentTime = 0;
+        lancerCookieSound.play().catch(() => playFallbackTone(false));
+    }
+
     addToBasket(name, price, image);
     button.textContent = '✓';
 
@@ -219,6 +227,33 @@ productGrid.addEventListener('click', (event) => {
 cartButtons.addEventListener('click', () => {
     window.location.href = './basket.html'
 })
+
+const showMoreButton = document.getElementById('show-more-button');
+const showLessButton = document.getElementById('show-less-button');
+const products = Array.from(productGrid.children);
+const itemsPerPage = 6;
+let visibleCount = itemsPerPage;
+
+function updateVisibleProducts() {
+    products.forEach((product, index) => {
+        product.hidden = index >= visibleCount;
+    });
+
+    showMoreButton.hidden = visibleCount >= products.length;
+    showLessButton.hidden = visibleCount <= itemsPerPage;
+}
+
+showMoreButton.addEventListener('click', () => {
+    visibleCount = Math.min(visibleCount + itemsPerPage, products.length);
+    updateVisibleProducts();
+});
+
+showLessButton.addEventListener('click', () => {
+    visibleCount = itemsPerPage;
+    updateVisibleProducts();
+});
+
+updateVisibleProducts();
     
 
 // Hiển thị đúng số lượng đã lưu ngay khi trang được tải.

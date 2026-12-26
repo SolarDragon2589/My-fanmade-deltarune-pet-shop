@@ -504,6 +504,10 @@ button {
     box-shadow: 6px 6px 0 var(--ink);
 }
 
+.product[hidden] {
+    display: none !important;
+}
+
 .product-image {
     display: grid;
     place-items: center;
