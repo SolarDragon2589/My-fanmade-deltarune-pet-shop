@@ -5,6 +5,106 @@ const basketCount = document.getElementById('basket-count');
 const cartButtons = document.getElementById('cart-button')
 const productGrid = document.getElementById('product-grid');
 
+const hoverSound = document.getElementById('hover-sound');
+const clickSound = document.getElementById('click-sound');
+const backgroundSound = document.getElementById('background-sound');
+
+if (hoverSound) hoverSound.volume = 1;
+if (clickSound) clickSound.volume = 1;
+if (backgroundSound) backgroundSound.volume = 0.15;
+
+function startBackgroundSound() {
+    if (!backgroundSound) return;
+
+    backgroundSound.play().catch(() => {});
+}
+
+startBackgroundSound();
+
+let uiAudioContext;
+
+function getUiAudioContext() {
+    if (!uiAudioContext) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return null;
+        uiAudioContext = new AudioContext();
+    }
+
+    return uiAudioContext;
+}
+
+function playFallbackTone(isClick) {
+    const audioContext = getUiAudioContext();
+    if (!audioContext) return;
+
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(isClick ? 680 : 520, now);
+    oscillator.frequency.exponentialRampToValueAtTime(isClick ? 820 : 660, now + 0.07);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.11);
+}
+
+function playSound(sound) {
+    if (!sound) return;
+    const isClick = sound === clickSound;
+    if (sound.error || sound.readyState === 0) {
+        playFallbackTone(isClick);
+        return;
+    }
+    sound.pause();
+    sound.currentTime = 0;
+    sound.play().catch(() => playFallbackTone(isClick));
+}
+
+// Browsers require an initial user interaction before audio can play.
+function unlockSounds() {
+    const audioContext = getUiAudioContext();
+    if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    startBackgroundSound();
+
+    [hoverSound, clickSound].forEach((sound) => {
+        if (!sound) return;
+        sound.play()
+            .then(() => {
+                sound.pause();
+                sound.currentTime = 0;
+            })
+            .catch(() => {});
+    });
+}
+
+document.addEventListener('pointerdown', unlockSounds);
+document.addEventListener('keydown', unlockSounds);
+
+document.addEventListener('pointerover', (event) => {
+    const control = event.target.closest('button, .nav-links a');
+    if (!control || control.contains(event.relatedTarget)) return;
+    playSound(hoverSound);
+});
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('button, .nav-links a')) {
+        playSound(clickSound);
+    }
+});
+
 // Đọc giỏ hàng đã lưu; trả về giỏ rỗng nếu dữ liệu bị thiếu hoặc không hợp lệ.
 function getBasket() {
     try {

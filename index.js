@@ -54,6 +54,108 @@ fetch('https://dummyjson.com/products')
     document.getElementById('show-less-button').hidden = true;
 })
 
+const hoverSound = new Audio('./sound/snd_menumove.wav');
+const clickSound = new Audio('./sound/select.mp3');
+const backgroundSound = new Audio('./sound/3. My Castle Town (DELTARUNE Chapter 2 Soundtrack) - Toby Fox.mp3');
+
+hoverSound.preload = 'auto';
+clickSound.preload = 'auto';
+backgroundSound.preload = 'auto';
+backgroundSound.loop = true;
+backgroundSound.volume = 0.15;
+hoverSound.volume = 1;
+clickSound.volume = 1;
+
+backgroundSound.play().catch(() => {});
+
+let uiAudioContext;
+
+function getUiAudioContext() {
+    if (!uiAudioContext) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return null;
+        uiAudioContext = new AudioContext();
+    }
+
+    return uiAudioContext;
+}
+
+function playFallbackTone(isClick) {
+    const audioContext = getUiAudioContext();
+    if (!audioContext) return;
+
+    if (audioContext.state === 'suspended') {
+        audioContext.resume().then(() => createFallbackTone(audioContext, isClick)).catch(() => {});
+        return;
+    }
+
+    createFallbackTone(audioContext, isClick);
+}
+
+function createFallbackTone(audioContext, isClick) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(isClick ? 680 : 520, now);
+    oscillator.frequency.exponentialRampToValueAtTime(isClick ? 820 : 660, now + 0.07);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.11);
+}
+
+function playSound(sound) {
+    if (!sound) return;
+
+    const isClick = sound === clickSound;
+    if (sound.error || sound.readyState === 0) {
+        playFallbackTone(isClick);
+        return;
+    }
+
+    sound.pause();
+    sound.currentTime = 0;
+    sound.play().catch(() => playFallbackTone(isClick));
+}
+
+function unlockSounds() {
+    const audioContext = getUiAudioContext();
+    if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    backgroundSound.play().catch(() => {});
+
+    [hoverSound, clickSound].forEach((sound) => {
+        sound.play()
+            .then(() => {
+                sound.pause();
+                sound.currentTime = 0;
+            })
+            .catch(() => {});
+    });
+}
+
+document.addEventListener('pointerdown', unlockSounds);
+document.addEventListener('keydown', unlockSounds);
+
+document.addEventListener('pointerover', (event) => {
+    const control = event.target.closest?.('button, .nav-links a');
+    if (!control || control.contains(event.relatedTarget)) return;
+    playSound(hoverSound);
+});
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest?.('button, .nav-links a')) {
+        playSound(clickSound);
+    }
+});
 
 // Tên dùng để lưu giỏ hàng trong bộ nhớ cục bộ của trình duyệt.
 const basketKey = 'petShopBasket';

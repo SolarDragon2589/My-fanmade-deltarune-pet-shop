@@ -166,8 +166,98 @@
             JAVASCRIPT
         ========================= -->
 
+    <audio id="hover-sound" src="./sound/snd_menumove.wav" preload="auto"></audio>
+    <audio id="click-sound" src="./sound/select.mp3" preload="auto"></audio>
+
     <!-- Logic giỏ hàng đặt trực tiếp ở đây vì chỉ dùng cho trang này. -->
     <script>
+        const hoverSound = document.getElementById('hover-sound');
+        const clickSound = document.getElementById('click-sound');
+        hoverSound.volume = 1;
+        clickSound.volume = 1;
+
+        let uiAudioContext;
+
+        function getUiAudioContext() {
+            if (!uiAudioContext) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return null;
+                uiAudioContext = new AudioContext();
+            }
+
+            return uiAudioContext;
+        }
+
+        function playFallbackTone(isClick) {
+            const audioContext = getUiAudioContext();
+            if (!audioContext) return;
+
+            const createTone = () => {
+                const oscillator = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const now = audioContext.currentTime;
+
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(isClick ? 680 : 520, now);
+                oscillator.frequency.exponentialRampToValueAtTime(isClick ? 820 : 660, now + 0.07);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.12, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+                oscillator.start(now);
+                oscillator.stop(now + 0.11);
+            };
+
+            if (audioContext.state === 'suspended') {
+                audioContext.resume().then(createTone).catch(() => {});
+                return;
+            }
+
+            createTone();
+        }
+
+        function playSound(sound) {
+            if (!sound) return;
+
+            const isClick = sound === clickSound;
+            sound.pause();
+            sound.currentTime = 0;
+            sound.play().catch(() => playFallbackTone(isClick));
+        }
+
+        function unlockSounds() {
+            const audioContext = getUiAudioContext();
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            [hoverSound, clickSound].forEach((sound) => {
+                sound.play()
+                    .then(() => {
+                        sound.pause();
+                        sound.currentTime = 0;
+                    })
+                    .catch(() => {});
+            });
+        }
+
+        document.addEventListener('pointerdown', unlockSounds);
+        document.addEventListener('keydown', unlockSounds);
+
+        document.addEventListener('pointerover', (event) => {
+            const control = event.target.closest('button, a');
+            if (!control || control.contains(event.relatedTarget)) return;
+            playSound(hoverSound);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (event.target.closest('button, a')) {
+                playSound(clickSound);
+            }
+        });
+
         // Dùng cùng khóa lưu trữ với home.js để hai trang chia sẻ một giỏ hàng.
         const basketKey = 'petShopBasket';
 
