@@ -3,7 +3,7 @@
 /* Các biến thiết kế trung tâm được dùng trong toàn bộ giao diện cửa hàng. */
 :root {
     --ink: #10082b;
-    --muted: #aaa5c7;
+    --muted: #665f82;
     --cream: #f7f4ff;
     --yellow: #f6df72;
     --coral: #ff4fa3;
@@ -28,6 +28,8 @@ body {
     color: var(--ink);
     background: var(--cream);
     font-family: 'Space Grotesk', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 /* Giữ liên kết theo bảng màu của cửa hàng nếu component không đổi màu. */
@@ -241,10 +243,11 @@ button {
     max-width: 390px;
     margin-top: 30px;
 
-    color: var(--muted);
+    color: #403b57;
 
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
 }
 
 .hero-link {
@@ -647,13 +650,24 @@ button {
 }
 
 .product-info > p:not(.product-type) {
-    min-height: 46px;
+    min-height: 58px;
     margin-top: 9px;
 
-    color: var(--muted);
+    color: #4f4a67;
 
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+    .hero-text {
+        font-size: 17px;
+    }
+
+    .product-info > p:not(.product-type) {
+        min-height: 0;
+        font-size: 16px;
+    }
 }
 
 .product-bottom {
@@ -762,6 +776,33 @@ footer b {
     TƯƠNG THÍCH - TABLET / DI ĐỘNG
 ========================= */
 
+@media (max-width: 980px) {
+    .header {
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding-right: 7vw;
+        padding-left: 7vw;
+    }
+
+    .care-strip {
+        grid-template-columns: auto 1fr;
+    }
+
+    .care-strip > p {
+        grid-column: 2;
+    }
+}
+
 @media (max-width: 760px) {
     /* Thu gọn menu, hero, sản phẩm và phần chăm sóc trên màn hình nhỏ. */
     .header {
@@ -799,6 +840,11 @@ footer b {
         flex-direction: column;
     }
 
+    .filter-row {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
     .product-grid {
         grid-template-columns: 1fr;
     }
@@ -828,6 +874,11 @@ footer b {
 
 @media (max-width: 430px) {
     /* Thu gọn thương hiệu và hình hero trên màn hình rất nhỏ. */
+    .header {
+        gap: 10px;
+        min-height: 70px;
+    }
+
     .brand {
         font-size: 15px;
     }
@@ -838,14 +889,53 @@ footer b {
         font-size: 10px;
     }
 
+    .cart-button span {
+        display: none;
+    }
+
     .hero h1 {
         letter-spacing: -3px;
+    }
+
+    .hero-link {
+        margin-top: 32px;
+    }
+
+    .hero-art {
+        min-height: 250px;
     }
 
     .speech {
         right: -2%;
 
         transform: scale(0.85) rotate(7deg);
+    }
+
+    .section-heading h2,
+    .care-strip h2 {
+        letter-spacing: -1px;
+    }
+
+    .filter {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .care-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .care-strip .care-mark {
+        display: none;
+    }
+
+    .care-strip > p {
+        grid-column: 1;
+    }
+
+    footer {
+        gap: 12px;
+        flex-direction: column;
     }
 }
 
